@@ -37,7 +37,7 @@
     <section class="hero" aria-labelledby="home-title">
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-line"></span> A LITTLE CURIOSITY GOES A LONG WAY</p>
-        <h1 id="home-title">Big ideas.<br><span>One step at a time.</span></h1>
+        <h1 id="home-title">Welcome to the<br><span>Study Hub{% if user.is_authenticated %}, {{ user.username }}{% endif %}.</span></h1>
         <p class="hero-intro">Pick a subject and start exploring. Your next favourite thing to learn is just around the corner.</p>
         <a class="primary-link" href="{% url 'science' %}">
           <span>Explore Science</span>

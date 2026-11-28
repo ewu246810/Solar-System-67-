@@ -20,14 +20,42 @@
   </header>
   <main class="downtime-main">
     <section class="downtime-intro">
-      <p class="eyebrow"><span class="eyebrow-line"></span> REST IS PART OF LEARNING</p>
-      <h1>A little room<br><span>to reset.</span></h1>
-      <p>Take a pause, stretch, or give your mind a quiet moment. Come back to your work when you feel ready.</p>
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> REST IS PART OF LEARNING</p>
+        <h1>Make room to<br><span>feel steady.</span></h1>
+        <p>Pause for a moment. Breathe at your own pace, stretch, or step away from your screen. You can come back whenever you’re ready.</p>
+      </div>
+      <div class="downtime-note-card"><span class="downtime-note-icon" aria-hidden="true">✧</span><span class="downtime-note-label">A GENTLE REMINDER</span><strong>There’s no right way to pause.</strong><span>Choose what feels comfortable and skip anything that doesn’t.</span></div>
     </section>
+
     <section class="breathing-card" aria-labelledby="breathing-title">
-      <div class="breathing-copy"><p class="eyebrow"><span class="eyebrow-line"></span> A MOMENT FOR YOU</p><h2 id="breathing-title">Breathe with the circle</h2><p>Follow the gentle pace for a few rounds. You can stop whenever you like.</p><button class="breathing-button" id="breathing-toggle" type="button">Begin breathing</button></div>
-      <div class="breathing-visual" id="breathing-visual" aria-hidden="true"><span class="breathing-orbit"></span><span class="breathing-orbit breathing-orbit--two"></span><span class="breathing-circle" id="breathing-circle"><span id="breathing-cue">Ready</span></span></div>
+      <div class="breathing-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> GUIDED RESET · 14 SECOND RHYTHM</p>
+        <h2 id="breathing-title">Follow the glow.</h2>
+        <p>Let the circle guide a gentle breath: breathe in, pause, breathe out, then rest. Keep it easy and return to your normal breathing whenever you want.</p>
+        <div class="breathing-pattern" aria-label="Breathing pattern: breathe in for 4 seconds, hold for 2, breathe out for 6, rest for 2">
+          <div><span>01</span><strong>Inhale</strong><small>4 sec</small></div>
+          <div><span>02</span><strong>Hold</strong><small>2 sec</small></div>
+          <div><span>03</span><strong>Exhale</strong><small>6 sec</small></div>
+          <div><span>04</span><strong>Rest</strong><small>2 sec</small></div>
+        </div>
+        <div class="breathing-actions">
+          <button class="breathing-button" id="breathing-toggle" type="button">Begin breathing</button>
+          <button class="breathing-reset" id="breathing-reset" type="button" aria-label="Reset breathing exercise">Reset</button>
+        </div>
+        <p class="breathing-cycle-count" id="breathing-cycle-count">Cycles completed: 0</p>
+      </div>
+      <div class="breathing-visual" id="breathing-visual" aria-label="Breathing guide ready">
+        <span class="breathing-orbit" aria-hidden="true"></span>
+        <span class="breathing-orbit breathing-orbit--two" aria-hidden="true"></span>
+        <span class="breathing-star breathing-star--one" aria-hidden="true">✦</span>
+        <span class="breathing-star breathing-star--two" aria-hidden="true">·</span>
+        <span class="breathing-star breathing-star--three" aria-hidden="true">✧</span>
+        <span class="breathing-circle" id="breathing-circle"><span class="breathing-circle-copy"><strong id="breathing-cue">Ready</strong><small id="breathing-countdown">Take your time</small></span></span>
+        <span class="breathing-phase" id="breathing-phase" aria-live="polite">Start when you feel ready</span>
+      </div>
     </section>
+
     <section class="break-ideas" aria-labelledby="break-title">
       <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> SMALL WAYS TO PAUSE</p><h2 id="break-title">Pick a gentle reset</h2></div><span class="section-count">A FEW IDEAS</span></div>
       <div class="break-grid">
@@ -35,35 +63,77 @@
         <article class="break-card"><span class="break-icon break-icon--lavender" aria-hidden="true">♫</span><span class="break-kicker">CHANGE THE PACE</span><h3>Listen to one song</h3><p>Choose something you enjoy and let your attention drift away from your task for a moment.</p></article>
         <article class="break-card"><span class="break-icon break-icon--gold" aria-hidden="true">☼</span><span class="break-kicker">GET SOME AIR</span><h3>Take a short walk</h3><p>If you can, get outside for a few minutes and notice what is around you.</p></article>
       </div>
-      <p class="downtime-note">There’s no timer here. Take the time you need.</p>
     </section>
   </main>
   <footer class="site-footer"><span>STUDY HUB / DOWNTIME CENTRE</span><span>Rest, then return when you’re ready.</span></footer>
   <script>
     (() => {
-      const button = document.querySelector('#breathing-toggle');
+      const toggle = document.querySelector('#breathing-toggle');
+      const reset = document.querySelector('#breathing-reset');
       const cue = document.querySelector('#breathing-cue');
-      const circle = document.querySelector('#breathing-circle');
+      const countdown = document.querySelector('#breathing-countdown');
+      const phaseLabel = document.querySelector('#breathing-phase');
+      const cycleCount = document.querySelector('#breathing-cycle-count');
       const visual = document.querySelector('#breathing-visual');
-      let interval = null;
-      let phase = 0;
-      const cues = ['Breathe in', 'Breathe out'];
-      button.addEventListener('click', () => {
-        if (interval) {
-          clearInterval(interval);
-          interval = null;
-          circle.classList.remove('is-breathing');
-          visual.classList.remove('is-active');
-          cue.textContent = 'Ready';
-          button.textContent = 'Begin breathing';
+      const circle = document.querySelector('#breathing-circle');
+      const phases = [
+        { name: 'Inhale', duration: 4, className: 'inhale', instruction: 'Breathe in gently' },
+        { name: 'Hold', duration: 2, className: 'hold', instruction: 'Pause softly' },
+        { name: 'Exhale', duration: 6, className: 'exhale', instruction: 'Let the breath go' },
+        { name: 'Rest', duration: 2, className: 'rest', instruction: 'Rest before the next breath' },
+      ];
+      let phaseIndex = 0;
+      let secondsLeft = phases[0].duration;
+      let cycles = 0;
+      let timer = null;
+
+      const render = (ready = false) => {
+        const phase = phases[phaseIndex];
+        cue.textContent = ready ? 'Ready' : phase.name;
+        countdown.textContent = ready ? 'Take your time' : `${secondsLeft} ${secondsLeft === 1 ? 'second' : 'seconds'}`;
+        phaseLabel.textContent = ready ? 'Start when you feel ready' : phase.instruction;
+        visual.setAttribute('aria-label', ready ? 'Breathing guide ready' : `${phase.name}, ${secondsLeft} seconds`);
+        cycleCount.textContent = `Cycles completed: ${cycles}`;
+        visual.classList.remove('phase-inhale', 'phase-hold', 'phase-exhale', 'phase-rest');
+        if (!ready) visual.classList.add('is-active', `phase-${phase.className}`);
+        else visual.classList.remove('is-active');
+        circle.classList.toggle('is-ready', ready);
+      };
+
+      const tick = () => {
+        secondsLeft -= 1;
+        if (secondsLeft <= 0) {
+          phaseIndex += 1;
+          if (phaseIndex >= phases.length) {
+            phaseIndex = 0;
+            cycles += 1;
+          }
+          secondsLeft = phases[phaseIndex].duration;
+        }
+        render();
+      };
+
+      toggle.addEventListener('click', () => {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+          toggle.textContent = 'Resume breathing';
+          phaseLabel.textContent = 'Paused — resume whenever you like';
           return;
         }
-        phase = 0;
-        circle.classList.add('is-breathing');
-        visual.classList.add('is-active');
-        cue.textContent = cues[phase];
-        button.textContent = 'End exercise';
-        interval = setInterval(() => { phase = 1 - phase; cue.textContent = cues[phase]; }, 4000);
+        toggle.textContent = 'Pause breathing';
+        render();
+        timer = setInterval(tick, 1000);
+      });
+
+      reset.addEventListener('click', () => {
+        clearInterval(timer);
+        timer = null;
+        phaseIndex = 0;
+        secondsLeft = phases[0].duration;
+        cycles = 0;
+        toggle.textContent = 'Begin breathing';
+        render(true);
       });
     })();
   </script>
