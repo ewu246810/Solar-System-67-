@@ -20,7 +20,7 @@
       <span class="brand-mark" aria-hidden="true">✳</span>
       <span>Study<span class="brand-light">Hub</span></span>
     </a>
-    <a class="header-library-link" href="{% url 'learning_library' %}">YEAR 1–12 LIBRARY <span aria-hidden="true">↗</span></a>
+    <a class="header-library-link" href="{% url 'home' %}">BACK TO STUDY <span aria-hidden="true">↗</span></a>
   </header>
 
   <main class="resource-main django-main">
@@ -116,7 +116,7 @@ def welcome(request):
       <div class="django-takeaway"><span aria-hidden="true">✦</span><p><strong>Remember:</strong> Django is the Python toolkit that connects web addresses, Python code, stored data, and HTML pages.</p></div>
     </section>
 
-    <div class="resource-bottom-nav"><a href="{% url 'home' %}">← Back to all subjects</a><a href="{% url 'learning_library' %}">Explore the year library →</a></div>
+    <div class="resource-bottom-nav"><a href="{% url 'home' %}">← Back to all subjects</a></div>
   </main>
   <footer class="site-footer"><span>STUDY HUB / DJANGO</span><span>Keep asking questions.</span></footer>
 </body>

@@ -29,18 +29,18 @@
           <a class="account-link account-link--highlight" href="{% url 'signup' %}">Sign up</a>
         {% endif %}
       </nav>
-      <a class="header-library-link" href="{% url 'learning_library' %}">YEAR 1–12 LIBRARY <span aria-hidden="true">↗</span></a>
+      <a class="header-library-link" href="{% url 'quizzes' %}">QUIZZES <span aria-hidden="true">↗</span></a>
     </div>
   </header>
 
   <main class="home-main">
     <section class="hero" aria-labelledby="home-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> A LITTLE CURIOSITY GOES A LONG WAY</p>
-        <h1 id="home-title">Welcome to the<br><span>Study Hub{% if user.is_authenticated %}, {{ user.username }}{% endif %}.</span></h1>
-        <p class="hero-intro">Pick a subject and start exploring. Your next favourite thing to learn is just around the corner.</p>
-        <a class="primary-link" href="{% url 'science' %}">
-          <span>Explore Science</span>
+        <p class="eyebrow"><span class="eyebrow-line"></span> YOUR SPACE TO LEARN</p>
+        <h1 id="home-title">Welcome to the<br><span>Study Hub{% if user.is_authenticated %}<span class="home-greeting-name">, {{ user.username }}</span>{% endif %}.</span></h1>
+        <p class="hero-intro">Choose a subject, explore a new idea, or try a quick quiz. Your next step starts here.</p>
+        <a class="primary-link" href="#subjects-title">
+          <span>Browse subjects</span>
           <span class="arrow-circle" aria-hidden="true">↗</span>
         </a>
       </div>
@@ -50,18 +50,18 @@
         <span class="orbit orbit-two" aria-hidden="true"></span>
         <span class="orbit-sun" aria-hidden="true">✦</span>
         <div class="aside-caption">
-          <span class="aside-kicker">YOUR NEXT DESTINATION</span>
+          <span class="aside-kicker">START AT YOUR OWN PACE</span>
           <strong>Curiosity<br>starts here.</strong>
-          <span class="aside-footnote">Choose a subject below to begin.</span>
+          <span class="aside-footnote">Pick a subject and follow what interests you.</span>
         </div>
       </aside>
     </section>
 
     <section class="focus-section" aria-labelledby="focus-title">
       <div class="focus-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> MAKE A LITTLE SPACE</p>
-        <h2 id="focus-title">A focused start.</h2>
-        <p>Choose a short session, pick a subject, and give it your full attention.</p>
+        <p class="eyebrow"><span class="eyebrow-line"></span> TAKE A MOMENT TO FOCUS</p>
+        <h2 id="focus-title">Settle into one thing.</h2>
+        <p>Choose a session length, start the gentle music, and give one task your attention.</p>
       </div>
       <div class="focus-timer" aria-label="Study focus timer">
         <div class="focus-timer-top"><span class="focus-status" id="focus-status">READY WHEN YOU ARE</span><span class="focus-subject">YOUR NEXT STEP</span></div>
@@ -83,8 +83,8 @@
     <section class="subjects-section" aria-labelledby="subjects-title">
       <div class="section-heading">
         <div>
-          <p class="eyebrow"><span class="eyebrow-line"></span> FIND YOUR SUBJECT</p>
-          <h2 id="subjects-title">Where to today?</h2>
+          <p class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT STEP</p>
+          <h2 id="subjects-title">Choose a subject</h2>
         </div>
         <span class="section-count">{{ ready_count|stringformat:"02d" }} <span>/ 05 READY TO EXPLORE</span></span>
       </div>

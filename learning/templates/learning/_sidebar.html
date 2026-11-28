@@ -3,15 +3,23 @@
   <p class="sidebar-label">YOUR STUDY SPACE</p>
   <nav class="sidebar-nav" aria-label="Main navigation">
     <a class="sidebar-link {% if request.resolver_match.url_name == 'home' %}is-active{% endif %}" href="{% url 'home' %}"><span>⌂</span> Overview</a>
-    <span class="sidebar-label sidebar-label--section">SUBJECTS</span>
+    <span class="sidebar-label sidebar-label--section">SUBJECTS · PICK A YEAR</span>
     <a class="sidebar-link sidebar-link--dot {% if request.resolver_match.url_name == 'dot' %}is-active{% endif %}" href="{% url 'dot' %}"><span>✦</span> Dot AI helper</a>
-    <a class="sidebar-link sidebar-link--science {% if request.resolver_match.url_name == 'science' or request.resolver_match.url_name == 'solar_system' %}is-active{% endif %}" href="{% url 'science' %}"><span>✳</span> Science</a>
-    <a class="sidebar-link sidebar-link--maths {% if request.resolver_match.url_name == 'maths' %}is-active{% endif %}" href="{% url 'maths' %}"><span>∑</span> Maths</a>
-    <a class="sidebar-link sidebar-link--english {% if request.resolver_match.url_name == 'english' %}is-active{% endif %}" href="{% url 'english' %}"><span>Aa</span> English</a>
+    <details class="sidebar-subject-menu" {% if request.resolver_match.kwargs.subject_slug == 'science' %}open{% endif %}>
+      <summary class="sidebar-link sidebar-link--science {% if request.resolver_match.url_name == 'science' or request.resolver_match.kwargs.subject_slug == 'science' %}is-active{% endif %}"><span>✳</span> Science <span class="sidebar-chevron" aria-hidden="true">⌄</span></summary>
+      <div class="sidebar-year-list" aria-label="Science year levels">{% for year in sidebar_years %}<a href="{% url 'year_subject' year 'science' %}" {% if request.resolver_match.kwargs.year == year and request.resolver_match.kwargs.subject_slug == 'science' %}aria-current="page"{% endif %}>Year {{ year }}</a>{% endfor %}</div>
+    </details>
+    <details class="sidebar-subject-menu" {% if request.resolver_match.kwargs.subject_slug == 'maths' %}open{% endif %}>
+      <summary class="sidebar-link sidebar-link--maths {% if request.resolver_match.url_name == 'maths' or request.resolver_match.kwargs.subject_slug == 'maths' %}is-active{% endif %}"><span>∑</span> Maths <span class="sidebar-chevron" aria-hidden="true">⌄</span></summary>
+      <div class="sidebar-year-list" aria-label="Maths year levels">{% for year in sidebar_years %}<a href="{% url 'year_subject' year 'maths' %}" {% if request.resolver_match.kwargs.year == year and request.resolver_match.kwargs.subject_slug == 'maths' %}aria-current="page"{% endif %}>Year {{ year }}</a>{% endfor %}</div>
+    </details>
+    <details class="sidebar-subject-menu" {% if request.resolver_match.kwargs.subject_slug == 'english' %}open{% endif %}>
+      <summary class="sidebar-link sidebar-link--english {% if request.resolver_match.url_name == 'english' or request.resolver_match.kwargs.subject_slug == 'english' %}is-active{% endif %}"><span>Aa</span> English <span class="sidebar-chevron" aria-hidden="true">⌄</span></summary>
+      <div class="sidebar-year-list" aria-label="English year levels">{% for year in sidebar_years %}<a href="{% url 'year_subject' year 'english' %}" {% if request.resolver_match.kwargs.year == year and request.resolver_match.kwargs.subject_slug == 'english' %}aria-current="page"{% endif %}>Year {{ year }}</a>{% endfor %}</div>
+    </details>
+    <span class="sidebar-label sidebar-label--section">MORE</span>
     <a class="sidebar-link sidebar-link--django {% if request.resolver_match.url_name == 'django' %}is-active{% endif %}" href="{% url 'django' %}"><span>Py</span> Django</a>
     <a class="sidebar-link sidebar-link--coding {% if request.resolver_match.url_name == 'coding' %}is-active{% endif %}" href="{% url 'coding' %}"><span>&lt;/&gt;</span> Coding</a>
-    <span class="sidebar-label sidebar-label--section">MORE</span>
-    <a class="sidebar-link {% if request.resolver_match.url_name == 'learning_library' or request.resolver_match.url_name == 'year_dashboard' or request.resolver_match.url_name == 'year_subject' %}is-active{% endif %}" href="{% url 'learning_library' %}"><span>▦</span> Year 1–12 library</a>
     <a class="sidebar-link {% if request.resolver_match.url_name == 'quizzes' %}is-active{% endif %}" href="{% url 'quizzes' %}"><span>✓</span> Quizzes</a>
     {% if user.is_authenticated %}<a class="sidebar-link {% if request.resolver_match.url_name == 'progress' %}is-active{% endif %}" href="{% url 'progress' %}"><span>◉</span> My progress & pets</a><a class="sidebar-link {% if request.resolver_match.url_name == 'shop' %}is-active{% endif %}" href="{% url 'shop' %}"><span>✧</span> Star Shop</a>{% endif %}
     <a class="sidebar-link sidebar-link--downtime {% if request.resolver_match.url_name == 'downtime' %}is-active{% endif %}" href="{% url 'downtime' %}"><span>☾</span> Downtime Centre</a>

@@ -17,13 +17,13 @@
   {% include 'learning/_sidebar.html' %}
   <header class="site-header">
     <a class="brand" href="{% url 'home' %}" aria-label="Study Hub home"><span class="brand-mark" aria-hidden="true">✳</span><span>Study<span class="brand-light">Hub</span></span></a>
-    <a class="header-library-link" href="{% url 'learning_library' %}">YEAR 1–12 LIBRARY <span aria-hidden="true">↗</span></a>
+    <a class="header-library-link" href="{% url 'year_dashboard' year %}">YEAR {{ year }} SUBJECTS <span aria-hidden="true">↗</span></a>
   </header>
 
   <main class="resource-main">
     <nav class="resource-breadcrumbs" aria-label="Breadcrumb">
       <a href="{% url 'home' %}">Study Hub</a><span aria-hidden="true">/</span>
-      <a href="{% url 'learning_library' %}">Years 1–12</a><span aria-hidden="true">/</span>
+      <a href="{% url 'home' %}">Subjects</a><span aria-hidden="true">/</span>
       <a href="{% url 'year_dashboard' year %}">Year {{ year }}</a>
     </nav>
 
@@ -73,7 +73,7 @@
       </form>
     </section>
 
-    <div class="resource-bottom-nav"><a href="{% url 'year_dashboard' year %}">← More Year {{ year }} subjects</a><a href="{% url 'learning_library' %}">Choose another year →</a></div>
+    <div class="resource-bottom-nav"><a href="{% url 'year_dashboard' year %}">← More Year {{ year }} subjects</a><a href="{% url 'home' %}">Choose another year from the sidebar →</a></div>
   </main>
 
   <footer class="site-footer"><span>STUDY HUB / YEAR {{ year }} / {{ subject.name|upper }}</span><span>Keep learning at your pace.</span></footer>

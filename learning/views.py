@@ -36,7 +36,7 @@ def home(request):
         {
             'name': 'Science',
             'slug': 'science',
-            'description': 'Explore the solar system and the world around you.',
+            'description': 'Explore our planet, the living world, and space.',
             'available': True,
             'url_name': 'science',
             'number': '01',
@@ -44,7 +44,7 @@ def home(request):
         {
             'name': 'Maths',
             'slug': 'maths',
-            'description': 'A space for numbers, patterns, and problem solving.',
+            'description': 'Build number skills, spot patterns, and solve problems.',
             'available': True,
             'url_name': 'maths',
             'number': '02',
@@ -52,7 +52,7 @@ def home(request):
         {
             'name': 'English',
             'slug': 'english',
-            'description': 'A place for reading, writing, and new ideas.',
+            'description': 'Explore stories, build writing skills, and share ideas.',
             'available': True,
             'url_name': 'english',
             'number': '03',
@@ -60,7 +60,7 @@ def home(request):
         {
             'name': 'Django',
             'slug': 'django',
-            'description': 'Learn how Python helps build websites and web apps.',
+            'description': 'Learn how to build websites with Python and Django.',
             'available': True,
             'url_name': 'django',
             'number': '04',
@@ -68,7 +68,7 @@ def home(request):
         {
             'name': 'Coding',
             'slug': 'coding',
-            'description': 'Discover how instructions turn ideas into digital projects.',
+            'description': 'Turn ideas into programs, one step at a time.',
             'available': True,
             'url_name': 'coding',
             'number': '05',
@@ -214,11 +214,7 @@ def dot_chat(request):
 
 
 def learning_library(request):
-    years = [
-        {'number': year, 'band': year_band(year)}
-        for year in YEAR_CONTENT
-    ]
-    return render(request, 'learning/year_index.html', {'years': years})
+    return redirect('home')
 
 
 def year_dashboard(request, year):

@@ -16,11 +16,11 @@
   {% include 'learning/_sidebar.html' %}
   <header class="site-header">
     <a class="brand" href="{% url 'home' %}" aria-label="Study Hub home"><span class="brand-mark" aria-hidden="true">✳</span><span>Study<span class="brand-light">Hub</span></span></a>
-    <a class="header-library-link" href="{% url 'learning_library' %}">CHANGE YEAR <span aria-hidden="true">↗</span></a>
+    <a class="header-library-link" href="{% url 'home' %}">CHOOSE A SUBJECT <span aria-hidden="true">↗</span></a>
   </header>
 
   <main class="library-main year-dashboard-main">
-    <a class="back-link" href="{% url 'learning_library' %}"><span aria-hidden="true">←</span> All school years</a>
+    <a class="back-link" href="{% url 'home' %}"><span aria-hidden="true">←</span> All subjects</a>
     <section class="year-welcome">
       <p class="eyebrow"><span class="eyebrow-line"></span> {{ band|upper }} · STUDY HUB</p>
       <h1>Year {{ year }}<br><span>pick a subject.</span></h1>

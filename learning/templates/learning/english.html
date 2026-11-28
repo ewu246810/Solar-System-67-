@@ -17,7 +17,7 @@
   {% include 'learning/_sidebar.html' %}
   <header class="site-header">
     <a class="brand" href="{% url 'home' %}" aria-label="Study Hub home"><span class="brand-mark" aria-hidden="true">✳</span><span>Study<span class="brand-light">Hub</span></span></a>
-    <a class="header-library-link" href="{% url 'learning_library' %}">YEAR 1–12 LIBRARY <span aria-hidden="true">↗</span></a>
+    <span class="header-library-link">PICK A YEAR IN THE SIDEBAR</span>
   </header>
 
   <main class="resource-main">
@@ -76,7 +76,7 @@
       </div>
       <div class="django-takeaway"><span aria-hidden="true">✦</span><p><strong>Remember:</strong> good readers look for clues, and good writers organise ideas for their reader.</p></div>
     </section>
-    <div class="resource-bottom-nav"><a href="{% url 'home' %}">← Back to all subjects</a><a href="{% url 'learning_library' %}">Explore the year library →</a></div>
+    <div class="resource-bottom-nav"><a href="{% url 'home' %}">← Back to all subjects</a></div>
   </main>
   <footer class="site-footer"><span>STUDY HUB / ENGLISH</span><span>Words open new worlds.</span></footer>
 </body>
