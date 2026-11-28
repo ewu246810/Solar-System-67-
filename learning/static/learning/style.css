@@ -203,15 +203,15 @@ a.subject-card--english:hover { border-color: rgba(198, 169, 255, .4); }
 .breathing-star--one { top:20%; left:22%; font-size:13px; }
 .breathing-star--two { top:28%; right:20%; color:#92d4c4; font-size:24px; animation-delay:.7s; }
 .breathing-star--three { right:24%; bottom:19%; font-size:17px; animation-delay:1.4s; }
-.breathing-circle { position: relative; display: grid; width: 148px; height: 148px; place-items: center; border: 1px solid rgba(220,203,248,.66); border-radius: 50%; color: #f0e9ff; background: radial-gradient(circle at 38% 32%,rgba(224,210,250,.4),rgba(170,143,218,.28) 35%,rgba(107,83,151,.2) 67%,rgba(107,83,151,.06) 75%,transparent 77%); box-shadow: 0 0 45px rgba(174,144,224,.19),inset 0 0 30px rgba(236,223,255,.08); transform:scale(.82); transition:transform 4s ease-in-out,box-shadow 4s ease-in-out; }
+.breathing-circle { position: relative; display: grid; width: 148px; height: 148px; place-items: center; border: 1px solid rgba(220,203,248,.66); border-radius: 50%; color: #f0e9ff; background: radial-gradient(circle at 38% 32%,rgba(224,210,250,.4),rgba(170,143,218,.28) 35%,rgba(107,83,151,.2) 67%,rgba(107,83,151,.06) 75%,transparent 77%); box-shadow: 0 0 45px rgba(174,144,224,.19),inset 0 0 30px rgba(236,223,255,.08); transform:scale(.66); transition:transform 4s ease-in-out,box-shadow 4s ease-in-out; will-change: transform; }
 .breathing-circle-copy { display:grid; justify-items:center; gap:6px; text-align:center; }
 .breathing-circle-copy strong { font:500 12px 'DM Mono',monospace; letter-spacing:.05em; text-transform:uppercase; }
 .breathing-circle-copy small { color:#d0c2e3; font:7px 'DM Mono',monospace; }
-.breathing-visual.phase-inhale .breathing-circle { transform:scale(1.24); transition-duration:4s; box-shadow:0 0 68px rgba(188,158,233,.38),inset 0 0 36px rgba(236,223,255,.13); }
-.breathing-visual.phase-hold .breathing-circle { transform:scale(1.24); transition-duration:.2s; }
-.breathing-visual.phase-exhale .breathing-circle { transform:scale(.82); transition-duration:6s; box-shadow:0 0 30px rgba(174,144,224,.14),inset 0 0 24px rgba(236,223,255,.05); }
-.breathing-visual.phase-rest .breathing-circle { transform:scale(.82); transition-duration:.2s; }
-.breathing-circle.is-ready { transform:scale(.82); }
+.breathing-visual.phase-inhale .breathing-circle { transform:scale(1.34); transition-duration:4s; box-shadow:0 0 78px rgba(188,158,233,.48),inset 0 0 38px rgba(236,223,255,.16); }
+.breathing-visual.phase-hold .breathing-circle { transform:scale(1.34); transition-duration:.2s; }
+.breathing-visual.phase-exhale .breathing-circle { transform:scale(.66); transition-duration:6s; box-shadow:0 0 28px rgba(174,144,224,.12),inset 0 0 22px rgba(236,223,255,.04); }
+.breathing-visual.phase-rest .breathing-circle { transform:scale(.66); transition-duration:.2s; }
+.breathing-circle.is-ready { transform:scale(.66); }
 .breathing-phase { position:absolute; bottom:1px; color:#a89ab9; font:7px 'DM Mono',monospace; letter-spacing:.04em; text-align:center; }
 @keyframes breathing-twinkle { 0%,100%{opacity:.45;transform:scale(.85)} 50%{opacity:1;transform:scale(1.12)} }
 .break-ideas { margin-top: 45px; }
@@ -780,6 +780,7 @@ a.subject-card--django:hover { border-color: rgba(155, 223, 170, .4); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition-duration: .01ms !important; }
+  .breathing-visual .breathing-circle { transition-duration: 1.2s !important; }
 }
 
 @media (max-width: 760px) {
