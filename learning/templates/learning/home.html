@@ -37,7 +37,8 @@
     <section class="hero" aria-labelledby="home-title">
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-line"></span> YOUR SPACE TO LEARN</p>
-        <h1 id="home-title">Welcome to the<br><span>Study Hub{% if user.is_authenticated %}<span class="home-greeting-name">, {{ user.username }}</span>{% endif %}.</span></h1>
+        <h1 id="home-title">Welcome to the<br><span>Study Hub.</span></h1>
+        {% if user.is_authenticated %}<p class="hero-greeting">Good to see you, <strong>{{ user.username }}</strong>.</p>{% endif %}
         <p class="hero-intro">Choose a subject, explore a new idea, or try a quick quiz. Your next step starts here.</p>
         <a class="primary-link" href="#subjects-title">
           <span>Browse subjects</span>
