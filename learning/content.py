@@ -7,6 +7,9 @@ SUBJECTS = [
     {'slug': 'maths', 'name': 'Maths', 'icon': '∑', 'tone': 'maths'},
     {'slug': 'english', 'name': 'English', 'icon': 'Aa', 'tone': 'english'},
     {'slug': 'science', 'name': 'Science', 'icon': '✳', 'tone': 'science'},
+    {'slug': 'geography', 'name': 'Geography', 'icon': '⌖', 'tone': 'geography'},
+    {'slug': 'history', 'name': 'History', 'icon': '◷', 'tone': 'history'},
+    {'slug': 'music', 'name': 'Music', 'icon': '♫', 'tone': 'music'},
 ]
 
 
@@ -820,3 +823,180 @@ def year_band(year):
     if year <= 10:
         return 'Secondary years'
     return 'Senior secondary years'
+
+
+# These three subjects use the same year-by-year lesson and quiz flow as the
+# original core subjects. The lesson sequence grows from observation and
+# simple timelines to systems, evidence, and analysis.
+EXPANDED_LESSONS = {
+    'geography': [
+        ('Our place', 'Recognise familiar places and features.', 'A place can be described by what is there and how it makes us feel. A simple map uses pictures and labels to show familiar places.', ['Places have natural and built features.', 'A map is a drawing that helps us find places.']),
+        ('Maps and directions', 'Use simple maps, symbols, and direction words.', 'Maps show where places are. A title tells what a map shows, symbols stand for features, and direction words help describe a route.', ['Maps use symbols to show features.', 'North, south, east, and west are compass directions.']),
+        ('Land and water', 'Identify common landforms and water features.', 'The Earth has many landforms. Hills rise above nearby land, valleys are lower areas, and rivers carry flowing water across the land.', ['Landforms are natural shapes on Earth’s surface.', 'Rivers flow downhill towards lakes or the sea.']),
+        ('Weather and seasons', 'Observe weather patterns and seasonal change.', 'Weather describes conditions in the air at a particular time. Temperature, rain, wind, and clouds can change through the day and across seasons.', ['Weather can be sunny, cloudy, windy, or rainy.', 'A season is a part of the year with common weather patterns.']),
+        ('Australia and its regions', 'Compare places and environments across Australia.', 'Australia includes deserts, forests, coasts, and grasslands. Climate and landforms influence how people live and what plants and animals can thrive.', ['Climate is the usual pattern of weather over a long time.', 'Different environments support different living things.']),
+        ('Resources and liveability', 'Explain how people use resources and what makes places liveable.', 'People depend on resources such as water, soil, and energy. Liveable places provide access to services, safe homes, transport, and healthy environments.', ['Renewable resources can be replaced naturally.', 'Liveability includes access, safety, and environmental quality.']),
+        ('Maps at different scales', 'Read map scale, coordinates, and patterns.', 'Maps simplify the world for a purpose. Scale connects map distance to real distance, while a grid or coordinates helps locate places precisely.', ['A map key explains symbols.', 'Scale helps compare map distance with real distance.']),
+        ('Landscapes and change', 'Investigate how natural processes and people change landscapes.', 'Landscapes change through processes such as erosion, weathering, and deposition. Human activities can also reshape land and affect habitats.', ['Erosion moves soil or rock from one place to another.', 'Land use can change an environment over time.']),
+        ('Water and environments', 'Trace water use and compare environmental systems.', 'Fresh water is limited and unevenly distributed. Catchments collect rainfall and channel it into rivers, reservoirs, and other water supplies.', ['A catchment is an area where water drains to a shared outlet.', 'Water conservation reduces waste and protects supply.']),
+        ('Connections and sustainability', 'Explore global connections and sustainable choices.', 'Places are connected through trade, travel, information, and migration. Sustainable decisions consider environmental, social, and economic effects over time.', ['Globalisation increases connections between places.', 'Sustainability considers future as well as present needs.']),
+        ('Geographies of a changing world', 'Analyse population, urbanisation, and environmental change.', 'Geographers use data and maps to examine how populations change, why cities grow, and how communities respond to environmental challenges.', ['Urbanisation is the growth in the share of people living in cities.', 'A trend is a pattern found across data over time.']),
+        ('Geographical inquiry', 'Evaluate evidence and propose responses to complex place-based issues.', 'A geographical inquiry defines a question, gathers reliable spatial evidence, analyses patterns, and evaluates responses with attention to different perspectives.', ['Spatial data includes information tied to a location.', 'A strong proposal weighs evidence, impacts, and competing needs.']),
+    ],
+    'history': [
+        ('Then and now', 'Notice how everyday life can be similar or different over time.', 'History helps us think about people and events from the past. Objects, photographs, and stories can give clues about how life has changed.', ['The past is what happened before now.', 'An old object can be a source of information.']),
+        ('Family stories and the past', 'Use stories and objects to learn about earlier times.', 'People remember and share stories in different ways. A photograph, letter, or object can help us ask questions about when and how it was used.', ['A source gives information about the past.', 'Sources can be objects, images, writing, or spoken memories.']),
+        ('Stories from long ago', 'Explore how communities preserve and share their histories.', 'Communities pass knowledge across generations through stories, places, objects, and traditions. These sources help us understand different experiences of the past.', ['A tradition is a practice passed between generations.', 'One source may show only part of a story.']),
+        ('Life in ancient communities', 'Compare daily life and evidence from ancient societies.', 'Archaeologists study objects, buildings, and remains to learn about ancient societies. Evidence can show what people ate, made, traded, and believed.', ['Archaeologists study material evidence.', 'An artefact is an object made or used by people.']),
+        ('Ancient worlds', 'Investigate how ancient societies were organised and connected.', 'Ancient societies developed different systems of farming, leadership, trade, and belief. Comparing evidence helps historians see both shared ideas and local differences.', ['A civilisation is a complex society with organised institutions.', 'Trade links communities through the exchange of goods and ideas.']),
+        ('People and turning points', 'Explain how people and events can bring change.', 'A turning point is an event or period that changes what happens next. Historians compare sources to understand causes, consequences, and the experiences of different groups.', ['A cause helps explain why something happened.', 'A consequence is an effect that follows an event.']),
+        ('Medieval worlds', 'Compare societies and power in the medieval period.', 'Medieval societies were diverse and connected through trade, travel, scholarship, and conflict. Sources from different regions reveal a wider picture than one viewpoint alone.', ['Historians place events in chronological order.', 'Using sources from different places can broaden an account.']),
+        ('Exploration and encounters', 'Examine exploration, contact, and their consequences.', 'Journeys connected distant communities, but contact could bring exchange as well as conflict and loss. Historical accounts should include the perspectives of affected peoples.', ['A perspective is a person or group’s point of view.', 'Contact between societies can have unequal consequences.']),
+        ('Revolutions and rights', 'Trace how ideas and revolutions reshaped societies.', 'New political and scientific ideas influenced revolutions and debates about rights. Change happened unevenly, and different groups experienced its benefits and costs differently.', ['A revolution is a major, rapid change in power or society.', 'Rights debates often reflect competing ideas about fairness.']),
+        ('The modern world takes shape', 'Connect industrialisation, migration, and social change.', 'Industrialisation transformed work, cities, transport, and production. These changes created new opportunities and serious challenges for workers and communities.', ['Industrialisation is the growth of machine-based production.', 'Historical change can affect groups in different ways.']),
+        ('Australia and the world', 'Investigate twentieth-century change and competing experiences.', 'The twentieth century brought war, migration, rights movements, and technological change. Historians use records and testimony to understand experiences that differ across communities.', ['Primary sources were created in the time being studied.', 'Oral testimony can preserve personal experiences.']),
+        ('Making historical arguments', 'Build evidence-based interpretations of the past.', 'Historical arguments use contextual knowledge and carefully evaluated sources. Historians consider reliability, purpose, missing voices, and how interpretations change when new evidence appears.', ['Corroboration compares sources for agreement or difference.', 'An interpretation is a reasoned explanation supported by evidence.']),
+    ],
+    'music': [
+        ('Sounds around us', 'Listen for and describe sounds in the environment.', 'Music begins with listening. Sounds can be loud or soft, high or low, short or long, and can be organised into patterns.', ['Pitch describes how high or low a sound is.', 'Dynamics describe how loud or soft music is.']),
+        ('Beat and rhythm', 'Keep a steady beat and notice rhythm patterns.', 'A beat is the steady pulse we can tap along to. Rhythm is the pattern of long and short sounds that happens over the beat.', ['A steady beat helps music feel organised.', 'Rhythm uses patterns of sound and silence.']),
+        ('Melody and instruments', 'Recognise melodies and compare instrument sounds.', 'A melody is a tune made from notes heard one after another. Instruments have different timbres, which help us recognise their sound.', ['A melody is a sequence of musical notes.', 'Timbre is the quality that makes sounds seem different.']),
+        ('Music in groups', 'Explore layers, tempo, and musical roles.', 'Musicians can combine a melody with a beat and accompaniment. Tempo is the speed of the beat, and performers listen so their parts fit together.', ['Tempo means the speed of the music.', 'An accompaniment supports the main melody.']),
+        ('Reading musical patterns', 'Use basic notation and musical elements to shape a piece.', 'Notation gives musicians a way to record musical ideas. Repeating patterns, changes in dynamics, and contrasting sections help shape a composition.', ['Notation records musical sounds with symbols.', 'A composition is an organised piece of music.']),
+        ('Music, mood, and culture', 'Describe how musical choices shape mood and meaning.', 'Music reflects the people and communities who make it. Rhythm, instruments, tempo, and lyrics can help create a mood or communicate an idea.', ['A musical style can be linked to a time or community.', 'Listening carefully helps us describe musical choices.']),
+        ('Ensembles and form', 'Recognise musical structure and ensemble roles.', 'Ensembles bring performers together. Musical form describes how sections are organised, such as a repeated verse and chorus.', ['An ensemble is a group performing together.', 'Form is the structure of a piece of music.']),
+        ('Creating with harmony', 'Combine melody, rhythm, and harmony in compositions.', 'Harmony happens when notes sound together. Composers balance musical layers and use repetition, contrast, and development to guide a listener.', ['Harmony combines notes sounding at the same time.', 'Contrast makes musical sections feel different.']),
+        ('Music across time', 'Explore how technology and history influence music.', 'Musical instruments and recording technology have changed how music is made and shared. Styles develop through both new ideas and older traditions.', ['Technology can change how music is recorded and shared.', 'A genre groups music with shared conventions.']),
+        ('Music and identity', 'Analyse how music expresses identity and connects communities.', 'Music can express individual and shared identities. Studying context helps us understand why a musical choice matters to its makers and listeners.', ['Context includes the time, place, and purpose of music.', 'The same music can mean different things to different listeners.']),
+        ('Composing and production', 'Develop compositions using structure, texture, and production choices.', 'Composers shape texture by combining musical layers. Production choices such as balance, effects, and recording can change how those layers are heard.', ['Texture describes how musical layers combine.', 'A musical decision should support the intention of a piece.']),
+        ('Music analysis and performance', 'Evaluate performances and justify creative decisions.', 'Musicians refine work through rehearsal, feedback, and reflection. Analysis connects what we hear with musical elements, performance choices, and cultural context.', ['Evaluation uses clear criteria and evidence.', 'Expressive performance choices communicate an interpretation.']),
+    ],
+}
+
+# Ten-question pools are grouped by stage so quizzes stay suitable for the
+# learner's year while offering enough variety for random practice.
+EXPANDED_QUIZZES = {
+    'geography': {
+        'primary': [
+            ('What does a map help us do?', 'Find and describe places', 'Bake food', 'Measure music', 'Maps represent places and help us find features.'),
+            ('What does a map key explain?', 'The map symbols', 'The weather tomorrow', 'The age of a building', 'A key tells the reader what map symbols mean.'),
+            ('Which is a natural feature?', 'A river', 'A shopping centre', 'A road sign', 'Rivers are natural features of a landscape.'),
+            ('Which direction is opposite to north?', 'South', 'East', 'West', 'South is opposite north on a compass.'),
+            ('What is weather?', 'Conditions in the air now', 'The shape of a country', 'A kind of soil', 'Weather describes conditions such as rain, wind, and temperature.'),
+            ('Which place is likely to be a habitat?', 'A forest', 'A desk drawer', 'A paved court only', 'A forest can provide food and shelter for living things.'),
+            ('What does a compass show?', 'Direction', 'Population', 'Temperature', 'A compass helps people identify direction.'),
+            ('Which feature is built by people?', 'A bridge', 'A mountain', 'A lake', 'People construct bridges to cross obstacles.'),
+            ('Where does a river usually flow?', 'Downhill', 'Uphill all the way', 'Only underground', 'Gravity makes rivers flow from higher ground to lower ground.'),
+            ('What can a photograph tell us about a place?', 'What it looks like', 'Its exact population', 'Every season at once', 'A photograph records visible details from a particular time.'),
+        ],
+        'secondary': [
+            ('What does map scale relate?', 'Map distance to real distance', 'Rainfall to temperature', 'Population to language', 'Scale shows how map measurements compare with actual distances.'),
+            ('What is a catchment?', 'An area draining water to a shared outlet', 'A mountain made by lava', 'A city boundary only', 'Water in a catchment flows towards a common outlet.'),
+            ('What does erosion do?', 'Moves soil or rock', 'Creates compass directions', 'Measures population', 'Erosion transports weathered material.'),
+            ('Which is a renewable resource?', 'Sunlight', 'Coal', 'Petroleum', 'Sunlight is naturally replenished.'),
+            ('What is a population distribution map used for?', 'Showing where people live', 'Showing musical notes', 'Predicting earthquakes exactly', 'It displays the spatial pattern of population.'),
+            ('What is urbanisation?', 'Growth in the share of people living in cities', 'A decrease in all transport', 'The movement of rivers', 'Urbanisation describes the growing urban share of a population.'),
+            ('What does sustainability consider?', 'Present and future needs', 'Only the cheapest choice', 'Only one year of effects', 'Sustainable decisions consider long-term impacts.'),
+            ('Why use different map layers?', 'To compare patterns of different information', 'To hide the map title', 'To change the climate', 'Layers let geographers compare related spatial data.'),
+            ('What can a choropleth map show?', 'Data by shaded areas', 'Sound pitch', 'A timeline of inventions', 'Shading can show how a measure varies across areas.'),
+            ('Why compare two sources of geographic data?', 'To check patterns and reliability', 'To make the scale disappear', 'To avoid asking questions', 'Comparing sources can reveal agreement, limits, or missing information.'),
+        ],
+        'senior': [
+            ('What is spatial data?', 'Information linked to locations', 'Information without any evidence', 'A type of climate', 'Spatial data has a geographic location or reference.'),
+            ('What is a useful first step in a geographic inquiry?', 'Define a clear question', 'Choose a conclusion first', 'Ignore the scale', 'A clear question guides evidence collection and analysis.'),
+            ('What does net migration measure?', 'Arrivals minus departures', 'Births plus rainfall', 'City area divided by roads', 'Net migration is the balance between people arriving and leaving.'),
+            ('Why use a rate instead of a raw total?', 'To compare places of different sizes', 'To remove all uncertainty', 'To make data older', 'Rates account for differences such as population size.'),
+            ('What is a feedback loop in a system?', 'A change that can reinforce or reduce itself', 'A map legend', 'A one-way street only', 'Feedback can amplify or dampen change in a system.'),
+            ('What does resilience describe?', 'Capacity to cope with and recover from change', 'A place with no hazards', 'A fixed population', 'Resilience concerns preparation, response, and recovery.'),
+            ('Why assess the scale of a map?', 'Patterns depend on the area and detail shown', 'Scale gives a place its name', 'Scale proves every source correct', 'Spatial patterns can look different at different scales.'),
+            ('What is an externality?', 'A cost or benefit affecting others outside a decision', 'A compass bearing', 'A kind of contour line', 'Externalities affect people or environments beyond the direct transaction.'),
+            ('What makes a geographic proposal stronger?', 'Evidence and assessment of trade-offs', 'A single opinion with no data', 'A map without a purpose', 'Good proposals use evidence and consider impacts and competing needs.'),
+            ('Why triangulate geographic evidence?', 'To test a finding with different sources or methods', 'To draw a triangle on every map', 'To avoid fieldwork', 'Triangulation checks whether different evidence supports a conclusion.'),
+        ],
+    },
+    'history': {
+        'primary': [
+            ('What does a timeline show?', 'Events in time order', 'The height of a mountain', 'The volume of music', 'A timeline arranges events chronologically.'),
+            ('Which could be a source about the past?', 'An old photograph', 'A future prediction', 'A made-up map with no clues', 'Photographs can provide evidence about earlier times.'),
+            ('What is an artefact?', 'An object made or used by people', 'A type of cloud', 'A musical beat', 'Artefacts are objects that can provide evidence about people.'),
+            ('What does “long ago” mean?', 'Before the present', 'Tomorrow morning', 'At the same time as now', 'The past refers to times before the present.'),
+            ('Who can share an oral history?', 'A person telling a remembered story', 'Only a map', 'A silent instrument', 'Oral history is spoken testimony about past experiences.'),
+            ('Why look closely at an old object?', 'It may give clues about how people lived', 'It tells every detail by itself', 'It shows the future', 'Objects can offer clues, though they do not tell the whole story.'),
+            ('What does “before” help us understand?', 'The order of events', 'The colour of a source', 'How loud a story is', 'Before and after describe chronological order.'),
+            ('Can two people remember an event differently?', 'Yes, they may have different experiences', 'No, memories are always identical', 'Only if they use a map', 'People can experience and remember events from different perspectives.'),
+            ('What is a museum object often used for?', 'Learning about the past', 'Predicting tomorrow exactly', 'Measuring rainfall', 'Museum objects are preserved and interpreted as historical evidence.'),
+            ('Why ask who made a source?', 'To understand its point of view', 'To find its musical key', 'To change its date', 'Knowing the creator can help explain a source’s purpose and perspective.'),
+        ],
+        'secondary': [
+            ('What is a primary source?', 'Evidence created in the time being studied', 'A modern summary only', 'A source with no author', 'Primary sources come from the period or people being investigated.'),
+            ('What is chronology?', 'The arrangement of events in time order', 'A type of government', 'A method of painting', 'Chronology places events in their sequence.'),
+            ('What is a consequence?', 'An effect that follows an event', 'A reason that came before', 'A source title', 'Consequences are outcomes of events or decisions.'),
+            ('Why compare sources?', 'They may show different perspectives', 'They always say the same thing', 'It removes the need for evidence', 'Comparison can reveal agreement, conflict, and different viewpoints.'),
+            ('What is continuity?', 'Something that stays similar over time', 'A sudden revolution', 'A missing source', 'Continuity describes features that persist.'),
+            ('What is a historical context?', 'The circumstances surrounding a time or event', 'A list of unrelated dates', 'A source’s paper size', 'Context helps explain conditions and ideas at the time.'),
+            ('Why might a source be biased?', 'Its creator may have a particular purpose or view', 'It has a date', 'It is written in sentences', 'Purpose and perspective can shape what a source includes.'),
+            ('What is a turning point?', 'A change that significantly affects what follows', 'Any ordinary day', 'A map symbol', 'Turning points alter the direction or pace of change.'),
+            ('What does corroboration mean?', 'Checking claims against other evidence', 'Changing the source date', 'Memorising one account', 'Corroboration compares evidence to test a claim.'),
+            ('Why include multiple perspectives?', 'To build a fuller account of the past', 'To make evidence unnecessary', 'To avoid context', 'Different perspectives help show varied experiences and consequences.'),
+        ],
+        'senior': [
+            ('What makes an interpretation historical?', 'It explains the past using evidence and context', 'It is simply a list of dates', 'It avoids sources', 'Historical interpretations are reasoned explanations supported by evidence.'),
+            ('What is provenance?', 'Information about a source’s origin and creation', 'A later consequence', 'A type of timeline', 'Provenance includes who made a source, when, and why.'),
+            ('Why is a source’s silence important?', 'It may point to missing voices or limits', 'It proves nothing happened', 'It makes all sources useless', 'Absences can reveal limits and whose experiences were not recorded.'),
+            ('What is historiography?', 'The study of how history has been written and interpreted', 'The study of weather', 'A list of artefacts', 'Historiography examines historical interpretations and their development.'),
+            ('What is a cause?', 'A factor that helps explain why an event occurred', 'An effect that came later', 'A source’s colour', 'Causes are conditions or actions that contribute to an event.'),
+            ('Why distinguish short-term and long-term causes?', 'They operate over different time spans', 'One type is never relevant', 'They are both consequences', 'Different causes can build over years or trigger events quickly.'),
+            ('What does significance ask?', 'Why an event matters and to whom', 'How many pages a source has', 'Whether a source is old', 'Historical significance depends on impact, meaning, and perspective.'),
+            ('How should conflicting testimony be handled?', 'Compare context, purpose, and other evidence', 'Choose the most dramatic account', 'Ignore all testimony', 'Cross-checking and contextual analysis help assess conflicting evidence.'),
+            ('What is a defensible historical claim?', 'A claim supported by relevant evidence', 'An opinion without sources', 'A date copied without context', 'A defensible claim connects evidence to reasoning.'),
+            ('Why can interpretations change?', 'New evidence and questions can reshape explanations', 'The past itself changes', 'Sources stop having origins', 'New evidence or approaches can lead historians to revise interpretations.'),
+        ],
+    },
+    'music': {
+        'primary': [
+            ('What is a beat?', 'The steady pulse in music', 'The name of a song', 'A very high note', 'A beat is the regular pulse listeners can tap along to.'),
+            ('What does pitch describe?', 'How high or low a sound is', 'How fast a song is', 'How long a concert lasts', 'Pitch describes whether a sound is high or low.'),
+            ('What is rhythm?', 'A pattern of sounds and silences', 'The instrument case', 'The singer’s name', 'Rhythm organises sound and silence over time.'),
+            ('What does loud mean in music?', 'A strong volume', 'A low pitch', 'A fast beat', 'Loudness is part of musical dynamics.'),
+            ('What is a melody?', 'A tune made from notes', 'A group of seats', 'A kind of drumstick', 'A melody is a sequence of notes heard as a tune.'),
+            ('Which action helps keep a steady beat?', 'Tapping evenly', 'Changing speed randomly', 'Stopping after every note', 'Even taps can follow the regular pulse.'),
+            ('What is an instrument?', 'Something used to make music', 'A music room only', 'A kind of audience', 'Instruments produce musical sounds.'),
+            ('What does soft music mean?', 'Quiet dynamics', 'No rhythm', 'Only low notes', 'Soft describes quieter volume.'),
+            ('What is silence in music?', 'A planned pause with no sound', 'A broken instrument every time', 'A kind of melody', 'Silence can be part of a rhythm or composition.'),
+            ('Why listen carefully to a song?', 'To notice its sounds and patterns', 'To change its written history', 'To make every note equal', 'Careful listening helps us identify musical details.'),
+        ],
+        'secondary': [
+            ('What does tempo mean?', 'The speed of the beat', 'The height of a stage', 'The number of instruments', 'Tempo describes how quickly or slowly the beat moves.'),
+            ('What is timbre?', 'The quality that distinguishes sounds', 'The volume marking only', 'The length of a song', 'Timbre helps us tell instruments apart even at the same pitch.'),
+            ('What is harmony?', 'Notes sounding together', 'A single beat repeated', 'A song title', 'Harmony combines pitches heard at the same time.'),
+            ('What is musical form?', 'The organisation of sections', 'The instrument material', 'The audience size', 'Form describes a piece’s structure.'),
+            ('What does an accompaniment do?', 'Supports the main melody', 'Always replaces the singer', 'Stops the beat', 'Accompaniment adds supporting musical parts.'),
+            ('What does notation do?', 'Records musical ideas with symbols', 'Changes a song’s audience', 'Measures the room', 'Notation communicates musical information to performers.'),
+            ('What is an ensemble?', 'A group performing together', 'A solo instrument case', 'A type of note value', 'Ensembles involve musicians playing or singing together.'),
+            ('What can repetition do in a composition?', 'Help a listener recognise an idea', 'Remove every pattern', 'Make tempo impossible', 'Repeating a motif can make it memorable.'),
+            ('What is contrast in music?', 'A noticeable difference between sections or sounds', 'Playing only one note forever', 'A tuning device', 'Contrast makes musical ideas feel distinct.'),
+            ('What is a genre?', 'A category or style of music', 'A single note', 'A rehearsal room', 'Genres group music with shared features or conventions.'),
+        ],
+        'senior': [
+            ('What does texture describe?', 'How musical layers combine', 'The price of an instrument', 'The concert location', 'Texture concerns the relationship between simultaneous musical parts.'),
+            ('What is a motif?', 'A short musical idea that can recur', 'A type of audience', 'A recording cable', 'Motifs are short ideas composers can repeat and develop.'),
+            ('What does production affect?', 'How recorded musical layers are heard', 'The original composer’s age', 'A melody’s historical date', 'Production choices shape balance, effects, and recorded sound.'),
+            ('Why consider musical context?', 'It helps explain choices and meaning', 'It gives every listener one answer', 'It replaces listening', 'Context connects musical decisions with time, place, and purpose.'),
+            ('What is syncopation?', 'Emphasis on unexpected or off-beat parts', 'A gradual volume increase only', 'A repeated verse', 'Syncopation shifts emphasis away from expected beats.'),
+            ('What is a cadence?', 'A musical phrase ending or point of arrival', 'A type of microphone', 'A repeated rhythm only', 'Cadences help create closure or continuation in tonal music.'),
+            ('What makes evaluation useful?', 'Clear criteria supported by musical evidence', 'A rating with no reasons', 'Only personal preference', 'Evaluation explains judgments with criteria and observations.'),
+            ('How can rehearsal improve a performance?', 'It helps refine accuracy and expressive choices', 'It guarantees every listener agrees', 'It removes the need to listen', 'Rehearsal supports coordination, confidence, and interpretation.'),
+            ('What is a musical arrangement?', 'A planned version of music for performers or instruments', 'A concert ticket', 'A list of audience names', 'An arrangement adapts musical material for a chosen setting.'),
+            ('Why reflect after composing?', 'To decide what communicates the intention well', 'To avoid hearing the piece', 'To remove all creative choices', 'Reflection helps a composer assess and improve their work.'),
+        ],
+    },
+}
+
+for subject_slug, course_years in EXPANDED_LESSONS.items():
+    SUBJECTS_DATA = next(item for item in SUBJECTS if item['slug'] == subject_slug)
+    for year, (topic, focus, article, notes) in enumerate(course_years, start=1):
+        stage = 'primary' if year <= 4 else 'secondary' if year <= 8 else 'senior'
+        question_bank = [question(prompt, [answer, wrong_one, wrong_two], 0, explanation)
+                         for prompt, answer, wrong_one, wrong_two, explanation
+                         in EXPANDED_QUIZZES[subject_slug][stage]]
+        YEAR_CONTENT[year][subject_slug] = lesson(topic, notes + [focus], article, question_bank)

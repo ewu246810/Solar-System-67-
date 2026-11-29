@@ -73,11 +73,30 @@ def home(request):
             'url_name': 'coding',
             'number': '05',
         },
+        {
+            'name': 'Geography', 'slug': 'geography',
+            'description': 'Explore maps, places, people, and the natural world.',
+            'available': True, 'url': reverse('year_subject', args=[1, 'geography']),
+            'number': '06',
+        },
+        {
+            'name': 'History', 'slug': 'history',
+            'description': 'Investigate people, evidence, and change through time.',
+            'available': True, 'url': reverse('year_subject', args=[1, 'history']),
+            'number': '07',
+        },
+        {
+            'name': 'Music', 'slug': 'music',
+            'description': 'Listen, create, and discover how music works.',
+            'available': True, 'url': reverse('year_subject', args=[1, 'music']),
+            'number': '08',
+        },
     ]
     ready_count = sum(subject['available'] for subject in subjects)
     return render(request, 'learning/home.html', {
         'subjects': subjects,
         'ready_count': ready_count,
+        'subject_count': len(subjects),
     })
 
 

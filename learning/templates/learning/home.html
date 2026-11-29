@@ -87,15 +87,15 @@
           <p class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT STEP</p>
           <h2 id="subjects-title">Choose a subject</h2>
         </div>
-        <span class="section-count">{{ ready_count|stringformat:"02d" }} <span>/ 05 READY TO EXPLORE</span></span>
+        <span class="section-count">{{ ready_count|stringformat:"02d" }} <span>/ {{ subject_count|stringformat:"02d" }} READY TO EXPLORE</span></span>
       </div>
 
       <div class="subject-grid">
         {% for subject in subjects %}
           {% if subject.available %}
-            <a class="subject-card subject-card--available subject-card--{{ subject.slug }}" href="{% url subject.url_name %}">
+            <a class="subject-card subject-card--available subject-card--{{ subject.slug }}" href="{% if subject.url %}{{ subject.url }}{% else %}{% url subject.url_name %}{% endif %}">
               <span class="card-topline"><span>{{ subject.number }}</span><span class="card-status"><span class="status-dot"></span> START HERE</span></span>
-              <span class="subject-icon subject-icon--{{ subject.slug }}" aria-hidden="true">{% if subject.slug == 'science' %}✳{% elif subject.slug == 'maths' %}∑{% elif subject.slug == 'english' %}Aa{% elif subject.slug == 'django' %}Py{% else %}&lt;/&gt;{% endif %}</span>
+              <span class="subject-icon subject-icon--{{ subject.slug }}" aria-hidden="true">{% if subject.slug == 'science' %}✳{% elif subject.slug == 'maths' %}∑{% elif subject.slug == 'english' %}Aa{% elif subject.slug == 'django' %}Py{% elif subject.slug == 'geography' %}⌖{% elif subject.slug == 'history' %}◷{% elif subject.slug == 'music' %}♫{% else %}&lt;/&gt;{% endif %}</span>
               <span class="subject-name">{{ subject.name }}</span>
               <span class="subject-description">{{ subject.description }}</span>
               <span class="card-arrow" aria-hidden="true">↗</span>
